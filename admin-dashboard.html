@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard — Dadris Designers Academy</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    .search-bar { padding:10px 16px; border:2px solid #e0e0e0; border-radius:8px; font-size:.9rem; width:220px; font-family:var(--font-body); }
+    .search-bar:focus { outline:none; border-color:var(--green); }
+  </style>
+</head>
+<body>
+<div class="portal-wrapper">
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <img src="logo.jpg" alt="Logo"/>
+      <span>Admin Panel</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="active" onclick="showSection('dashboard',this)"><span class="icon">📊</span> Dashboard</a>
+      <a href="#" onclick="showSection('students',this)"><span class="icon">🎓</span> Students</a>
+      <a href="#" onclick="showSection('tutors',this)"><span class="icon">👨‍🏫</span> Tutors</a>
+      <a href="#" onclick="showSection('payments',this)"><span class="icon">💳</span> Payments</a>
+      <a href="#" onclick="showSection('classes',this)"><span class="icon">🎥</span> Classes</a>
+      <a href="#" onclick="showSection('credentials',this)"><span class="icon">🔑</span> Login Credentials</a>
+      <a href="login.html" onclick="logout()" style="color:#ff6b6b;"><span class="icon">🚪</span> Logout</a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="avatar" style="background:var(--red);">A</div>
+      <div><div class="uname">Admin</div><div style="font-size:.75rem;color:#666;">Administrator</div></div>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <div class="portal-main">
+    <div class="portal-topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="menu-btn" onclick="openSidebar()"><i class="fas fa-bars"></i></button>
+        <h2 id="pageTitle">Admin Dashboard</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="font-size:.85rem;color:var(--gray-mid);">Admin User</span>
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">A</div>
+      </div>
+    </div>
+
+    <div class="portal-content">
+
+      <!-- ===== DASHBOARD ===== -->
+      <div id="sec-dashboard">
+        <div class="stat-cards">
+          <div class="stat-card"><div class="sc-icon sc-green"><i class="fas fa-users"></i></div><div class="sc-num" id="totalStudents">12</div><div class="sc-label">Total Students</div></div>
+          <div class="stat-card"><div class="sc-icon sc-blue"><i class="fas fa-chalkboard-teacher"></i></div><div class="sc-num" id="totalTutors">4</div><div class="sc-label">Active Tutors</div></div>
+          <div class="stat-card"><div class="sc-icon sc-gold"><i class="fas fa-coins"></i></div><div class="sc-num">KSh 54K</div><div class="sc-label">Revenue This Month</div></div>
+          <div class="stat-card"><div class="sc-icon sc-red"><i class="fas fa-exclamation-circle"></i></div><div class="sc-num" id="pendingPayments">3</div><div class="sc-label">Pending Payments</div></div>
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px;">
+          <button class="btn btn-green" onclick="showSection('students',null);openAddStudentModal()"><i class="fas fa-user-plus"></i> Add Student</button>
+          <button class="btn btn-blue" style="background:var(--blue);color:#fff;" onclick="showSection('tutors',null);openAddTutorModal()"><i class="fas fa-user-tie"></i> Add Tutor</button>
+          <button class="btn btn-gold" onclick="showSection('payments',null);openAddPaymentModal()"><i class="fas fa-money-bill"></i> Record Payment</button>
+          <button class="btn btn-outline" onclick="showSection('credentials',null)"><i class="fas fa-key"></i> Issue Login</button>
+        </div>
+
+        <!-- RECENT STUDENTS TABLE -->
+        <div class="table-wrap" style="margin-bottom:24px;">
+          <div class="table-header">
+            <h3>🎓 Recent Students</h3>
+            <button class="btn btn-green" style="padding:8px 16px;font-size:.82rem;" onclick="showSection('students',null)">View All</button>
+          </div>
+          <table>
+            <thead><tr><th>Name</th><th>Level</th><th>Subjects</th><th>Balance</th><th>Status</th></tr></thead>
+            <tbody id="recentStudentsTable"></tbody>
+          </table>
+        </div>
+
+        <!-- PENDING PAYMENTS -->
+        <div class="table-wrap">
+          <div class="table-header"><h3>⚠️ Students with Zero Balance</h3></div>
+          <table>
+            <thead><tr><th>Student</th><th>Level</th><th>Balance</th><th>Action</th></tr></thead>
+            <tbody id="pendingPaymentsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== STUDENTS ===== -->
+      <div id="sec-students" style="display:none;">
+        <div class="table-wrap">
+          <div class="table-header">
+            <h3>🎓 All Students</h3>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <input type="text" class="search-bar" placeholder="🔍 Search student..." oninput="filterStudents(this.value)"/>
+              <button class="btn btn-green" style="padding:8px 18px;font-size:.85rem;" onclick="openAddStudentModal()"><i class="fas fa-user-plus"></i> Add Student</button>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>#</th><th>Name</th><th>Level</th><th>Subjects</th><th>Tutor</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="studentsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== TUTORS ===== -->
+      <div id="sec-tutors" style="display:none;">
+        <div class="table-wrap">
+          <div class="table-header">
+            <h3>👨‍🏫 All Tutors</h3>
+            <button class="btn btn-green" style="padding:8px 18px;font-size:.85rem;" onclick="openAddTutorModal()"><i class="fas fa-user-plus"></i> Add Tutor</button>
+          </div>
+          <table>
+            <thead><tr><th>#</th><th>Name</th><th>Subjects</th><th>Students</th><th>Email</th><th>Actions</th></tr></thead>
+            <tbody id="tutorsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== PAYMENTS ===== -->
+      <div id="sec-payments" style="display:none;">
+        <div class="stat-cards" style="margin-bottom:24px;">
+          <div class="stat-card"><div class="sc-icon sc-green"><i class="fas fa-check-circle"></i></div><div class="sc-num">KSh 54K</div><div class="sc-label">Confirmed This Month</div></div>
+          <div class="stat-card"><div class="sc-icon sc-gold"><i class="fas fa-clock"></i></div><div class="sc-num">KSh 13,500</div><div class="sc-label">Expected (Outstanding)</div></div>
+        </div>
+        <div class="table-wrap">
+          <div class="table-header">
+            <h3>💳 Payment Records</h3>
+            <button class="btn btn-green" style="padding:8px 18px;font-size:.85rem;" onclick="openAddPaymentModal()"><i class="fas fa-plus"></i> Record Payment</button>
+          </div>
+          <table>
+            <thead><tr><th>Date</th><th>Student</th><th>Amount</th><th>Method</th><th>For</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="paymentsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== CLASSES ===== -->
+      <div id="sec-classes" style="display:none;">
+        <div class="table-wrap">
+          <div class="table-header"><h3>🎥 All Scheduled Classes</h3></div>
+          <table>
+            <thead><tr><th>Subject</th><th>Tutor</th><th>Students</th><th>Day & Time</th><th>Meet Link</th><th>Status</th></tr></thead>
+            <tbody id="classesTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== CREDENTIALS ===== -->
+      <div id="sec-credentials" style="display:none;">
+        <div class="card" style="max-width:600px;margin-bottom:24px;">
+          <h3 style="font-family:var(--font-head);margin-bottom:6px;">🔑 Issue / Reset Login Credentials</h3>
+          <p style="color:var(--gray-mid);font-size:.9rem;margin-bottom:22px;">Generate login details for a student or tutor and send via WhatsApp or email.</p>
+          <div class="form-group">
+            <label>Select User Type</label>
+            <select id="credType"><option value="student">Student</option><option value="tutor">Tutor</option></select>
+          </div>
+          <div class="form-group">
+            <label>Select Person</label>
+            <select id="credPerson"><option value="">-- Select --</option></select>
+          </div>
+          <div id="credResult" style="display:none;margin:16px 0;padding:16px;background:var(--green-light);border-radius:10px;border-left:4px solid var(--green);">
+            <strong style="color:var(--green);">✅ Login Credentials Generated:</strong>
+            <div style="margin-top:10px;font-family:monospace;font-size:.9rem;background:#fff;padding:12px;border-radius:8px;" id="credText"></div>
+            <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+              <button class="btn btn-green" style="padding:8px 16px;font-size:.85rem;" onclick="copyCredentials()"><i class="fas fa-copy"></i> Copy</button>
+              <a id="credWaLink" href="#" target="_blank" class="btn btn-outline" style="padding:8px 16px;font-size:.85rem;"><i class="fab fa-whatsapp"></i> Send via WhatsApp</a>
+            </div>
+          </div>
+          <button class="btn btn-green" onclick="generateCredentials()" style="width:100%;justify-content:center;"><i class="fas fa-key"></i> Generate Login Details</button>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-header"><h3>📋 All Login Accounts</h3></div>
+          <table>
+            <thead><tr><th>Name</th><th>Role</th><th>Email</th><th>Password</th><th>Action</th></tr></thead>
+            <tbody id="accountsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODALS ===== -->
+
+<!-- ADD STUDENT MODAL -->
+<div class="modal-overlay" id="addStudentModal">
+  <div class="modal">
+    <span class="modal-close" onclick="closeModal('addStudentModal')">✕</span>
+    <h3>➕ Add New Student</h3>
+    <div class="form-row">
+      <div class="form-group"><label>Full Name *</label><input type="text" id="s-name" placeholder="e.g. Kevin Mutua"/></div>
+      <div class="form-group"><label>Phone Number *</label><input type="tel" id="s-phone" placeholder="07xx xxx xxx"/></div>
+    </div>
+    <div class="form-group"><label>Email Address *</label><input type="email" id="s-email" placeholder="student@email.com"/></div>
+    <div class="form-row">
+      <div class="form-group"><label>Class Level *</label>
+        <select id="s-level">
+          <option value="">Select Level</option>
+          <optgroup label="Primary"><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option></optgroup>
+          <optgroup label="High School"><option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option></optgroup>
+        </select>
+      </div>
+      <div class="form-group"><label>Assign Tutor *</label>
+        <select id="s-tutor">
+          <option value="">Select Tutor</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group"><label>Subjects (comma separated) *</label><input type="text" id="s-subjects" placeholder="e.g. Mathematics, Physics"/></div>
+    <div class="form-row">
+      <div class="form-group"><label>Initial Balance (KSh)</label><input type="number" id="s-balance" placeholder="0" value="0"/></div>
+      <div class="form-group"><label>Status</label><select id="s-status"><option value="active">Active</option><option value="inactive">Inactive</option></select></div>
+    </div>
+    <button class="btn btn-green" onclick="addStudent()" style="width:100%;justify-content:center;"><i class="fas fa-save"></i> Save Student</button>
+  </div>
+</div>
+
+<!-- EDIT STUDENT MODAL -->
+<div class="modal-overlay" id="editStudentModal">
+  <div class="modal">
+    <span class="modal-close" onclick="closeModal('editStudentModal')">✕</span>
+    <h3>✏️ Edit Student</h3>
+    <input type="hidden" id="es-index"/>
+    <div class="form-row">
+      <div class="form-group"><label>Full Name</label><input type="text" id="es-name"/></div>
+      <div class="form-group"><label>Phone</label><input type="tel" id="es-phone"/></div>
+    </div>
+    <div class="form-group"><label>Email</label><input type="email" id="es-email"/></div>
+    <div class="form-row">
+      <div class="form-group"><label>Level</label><select id="es-level">
+        <optgroup label="Primary"><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option></optgroup>
+        <optgroup label="High School"><option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option></optgroup>
+      </select></div>
+      <div class="form-group"><label>Balance (KSh)</label><input type="number" id="es-balance"/></div>
+    </div>
+    <div class="form-group"><label>Subjects</label><input type="text" id="es-subjects"/></div>
+    <div class="form-group"><label>Status</label><select id="es-status"><option value="active">Active</option><option value="inactive">Inactive</option></select></div>
+    <button class="btn btn-green" onclick="saveEditStudent()" style="width:100%;justify-content:center;"><i class="fas fa-save"></i> Save Changes</button>
+  </div>
+</div>
+
+<!-- ADD TUTOR MODAL -->
+<div class="modal-overlay" id="addTutorModal">
+  <div class="modal">
+    <span class="modal-close" onclick="closeModal('addTutorModal')">✕</span>
+    <h3>➕ Add New Tutor</h3>
+    <div class="form-row">
+      <div class="form-group"><label>Full Name *</label><input type="text" id="t-name" placeholder="e.g. Mr. James Otieno"/></div>
+      <div class="form-group"><label>Phone *</label><input type="tel" id="t-phone" placeholder="07xx xxx xxx"/></div>
+    </div>
+    <div class="form-group"><label>Email *</label><input type="email" id="t-email" placeholder="tutor@email.com"/></div>
+    <div class="form-group"><label>Subjects Teaching (comma separated) *</label><input type="text" id="t-subjects" placeholder="e.g. Mathematics, Physics"/></div>
+    <div class="form-group"><label>Qualification</label><input type="text" id="t-qual" placeholder="e.g. B.Ed Mathematics"/></div>
+    <button class="btn btn-green" onclick="addTutor()" style="width:100%;justify-content:center;"><i class="fas fa-save"></i> Save Tutor</button>
+  </div>
+</div>
+
+<!-- ADD PAYMENT MODAL -->
+<div class="modal-overlay" id="addPaymentModal">
+  <div class="modal">
+    <span class="modal-close" onclick="closeModal('addPaymentModal')">✕</span>
+    <h3>💳 Record Payment</h3>
+    <div class="form-group"><label>Select Student *</label><select id="p-student"><option value="">-- Select Student --</option></select></div>
+    <div class="form-row">
+      <div class="form-group"><label>Amount (KSh) *</label><input type="number" id="p-amount" placeholder="e.g. 4500"/></div>
+      <div class="form-group"><label>Payment Method *</label>
+        <select id="p-method"><option>M-Pesa</option><option>Bank Transfer</option><option>Cash</option></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Date *</label><input type="date" id="p-date"/></div>
+      <div class="form-group"><label>For</label><input type="text" id="p-for" placeholder="e.g. March Fees"/></div>
+    </div>
+    <div class="form-group"><label>Status</label><select id="p-status"><option>confirmed</option><option>pending</option></select></div>
+    <button class="btn btn-green" onclick="recordPayment()" style="width:100%;justify-content:center;"><i class="fas fa-save"></i> Record Payment</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== AUTH =====
+const user = JSON.parse(localStorage.getItem('ddaUser') || 'null');
+if (!user || user.role !== 'admin') { window.location.href = 'login.html'; }
+
+// ===== DATA (stored in localStorage — replace with Firebase in production) =====
+let students = JSON.parse(localStorage.getItem('dda_students') || 'null') || [
+  { name:'Kevin Mutua',    phone:'0700000001', email:'kevin@demo.com',   level:'Form 2', subjects:'Mathematics, Physics', tutor:'Mr. James Otieno', balance:1500, status:'active'   },
+  { name:'Mary Wanjiku',   phone:'0700000002', email:'mary@demo.com',    level:'Form 2', subjects:'Mathematics',           tutor:'Mr. James Otieno', balance:0,    status:'active'   },
+  { name:'Brian Oloo',     phone:'0700000003', email:'brian@demo.com',   level:'Form 3', subjects:'Physics',               tutor:'Mr. James Otieno', balance:500,  status:'active'   },
+  { name:'Faith Achieng',  phone:'0700000004', email:'faith@demo.com',   level:'Class 7',subjects:'Mathematics, English',  tutor:'Ms. Grace Wanjiru',balance:3000, status:'active'   },
+  { name:'Peter Njoroge',  phone:'0700000005', email:'peter@demo.com',   level:'Form 1', subjects:'English, Kiswahili',    tutor:'Ms. Grace Wanjiru',balance:0,    status:'inactive' },
+];
+
+let tutors = JSON.parse(localStorage.getItem('dda_tutors') || 'null') || [
+  { name:'Mr. James Otieno',  phone:'0711000001', email:'james@demo.com',  subjects:'Mathematics, Physics',   qual:'B.Ed Mathematics', students:3 },
+  { name:'Ms. Grace Wanjiru', phone:'0711000002', email:'grace@demo.com',  subjects:'English, Kiswahili',     qual:'B.Ed Languages',   students:2 },
+  { name:'Mr. Brian Kamau',   phone:'0711000003', email:'briank@demo.com', subjects:'Science, Biology',       qual:'B.Sc Biology',     students:2 },
+  { name:'Ms. Faith Mutua',   phone:'0711000004', email:'faithm@demo.com', subjects:'Chemistry, Agriculture', qual:'B.Sc Chemistry',   students:1 },
+];
+
+let payments = JSON.parse(localStorage.getItem('dda_payments') || 'null') || [
+  { date:'2025-03-01', student:'Kevin Mutua',   amount:4500, method:'M-Pesa',        for:'March Fees',    status:'confirmed' },
+  { date:'2025-03-01', student:'Faith Achieng', amount:4500, method:'Bank Transfer', for:'March Fees',    status:'confirmed' },
+  { date:'2025-02-01', student:'Kevin Mutua',   amount:4500, method:'M-Pesa',        for:'February Fees', status:'confirmed' },
+  { date:'2025-02-15', student:'Brian Oloo',    amount:2000, method:'Cash',          for:'Extra Classes', status:'pending'   },
+];
+
+let accounts = JSON.parse(localStorage.getItem('dda_accounts') || 'null') || [
+  { name:'Demo Student', role:'student', email:'student@demo.com', password:'student123' },
+  { name:'Demo Tutor',   role:'tutor',   email:'tutor@demo.com',   password:'tutor123'   },
+  { name:'Admin User',   role:'admin',   email:'admin@demo.com',   password:'admin123'   },
+];
+
+function saveData() {
+  localStorage.setItem('dda_students', JSON.stringify(students));
+  localStorage.setItem('dda_tutors',   JSON.stringify(tutors));
+  localStorage.setItem('dda_payments', JSON.stringify(payments));
+  localStorage.setItem('dda_accounts', JSON.stringify(accounts));
+}
+
+// ===== RENDER =====
+function renderDashboard() {
+  document.getElementById('totalStudents').textContent  = students.length;
+  document.getElementById('totalTutors').textContent    = tutors.length;
+  document.getElementById('pendingPayments').textContent = students.filter(s=>s.balance<=0).length;
+
+  document.getElementById('recentStudentsTable').innerHTML = students.slice(0,5).map(s=>`
+    <tr>
+      <td><strong>${s.name}</strong><br/><span style="font-size:.78rem;color:var(--gray-mid);">${s.phone}</span></td>
+      <td>${s.level}</td>
+      <td>${s.subjects}</td>
+      <td>${s.balance>0?`<span class="badge badge-green">KSh ${s.balance.toLocaleString()}</span>`:`<span class="badge badge-red">KSh 0</span>`}</td>
+      <td><span class="badge ${s.status==='active'?'badge-green':'badge-red'}">${s.status}</span></td>
+    </tr>`).join('');
+
+  document.getElementById('pendingPaymentsTable').innerHTML = students.filter(s=>s.balance<=0).map(s=>`
+    <tr>
+      <td><strong>${s.name}</strong></td>
+      <td>${s.level}</td>
+      <td><span class="badge badge-red">KSh 0</span></td>
+      <td><a href="https://wa.me/254${s.phone.replace(/^0/,'')}" target="_blank" class="btn btn-green" style="padding:6px 14px;font-size:.8rem;"><i class="fab fa-whatsapp"></i> Remind</a></td>
+    </tr>`).join('') || '<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--gray-mid);">All students have a positive balance 🎉</td></tr>';
+}
+
+function renderStudents() {
+  populateTutorDropdowns();
+  document.getElementById('studentsTable').innerHTML = students.map((s,i)=>`
+    <tr>
+      <td>${i+1}</td>
+      <td><strong>${s.name}</strong><br/><span style="font-size:.78rem;color:var(--gray-mid);">${s.phone}</span></td>
+      <td>${s.level}</td>
+      <td style="font-size:.85rem;">${s.subjects}</td>
+      <td style="font-size:.85rem;">${s.tutor}</td>
+      <td>${s.balance>0?`<span class="badge badge-green">KSh ${s.balance.toLocaleString()}</span>`:`<span class="badge badge-red">KSh 0</span>`}</td>
+      <td><span class="badge ${s.status==='active'?'badge-green':'badge-red'}">${s.status}</span></td>
+      <td style="white-space:nowrap;">
+        <button class="btn btn-gold" style="padding:5px 10px;font-size:.78rem;" onclick="openEditStudent(${i})"><i class="fas fa-edit"></i></button>
+        <button class="btn btn-red" style="padding:5px 10px;font-size:.78rem;" onclick="deleteStudent(${i})"><i class="fas fa-trash"></i></button>
+      </td>
+    </tr>`).join('');
+}
+
+function renderTutors() {
+  document.getElementById('tutorsTable').innerHTML = tutors.map((t,i)=>`
+    <tr>
+      <td>${i+1}</td>
+      <td><strong>${t.name}</strong><br/><span style="font-size:.78rem;color:var(--gray-mid);">${t.qual||''}</span></td>
+      <td style="font-size:.85rem;">${t.subjects}</td>
+      <td>${students.filter(s=>s.tutor===t.name).length}</td>
+      <td>${t.email}</td>
+      <td><button class="btn btn-red" style="padding:5px 10px;font-size:.78rem;" onclick="deleteTutor(${i})"><i class="fas fa-trash"></i></button></td>
+    </tr>`).join('');
+}
+
+function renderPayments() {
+  document.getElementById('paymentsTable').innerHTML = payments.map((p,i)=>`
+    <tr>
+      <td>${p.date}</td>
+      <td><strong>${p.student}</strong></td>
+      <td><strong>KSh ${p.amount.toLocaleString()}</strong></td>
+      <td>${p.method}</td>
+      <td>${p.for}</td>
+      <td><span class="badge ${p.status==='confirmed'?'badge-green':'badge-gold'}">${p.status}</span></td>
+      <td>${p.status==='pending'?`<button class="btn btn-green" style="padding:5px 10px;font-size:.78rem;" onclick="confirmPayment(${i})">Confirm</button>`:''}</td>
+    </tr>`).join('');
+}
+
+function renderClasses() {
+  const sched = [
+    { subject:'Mathematics', tutor:'Mr. James Otieno',  students:'Kevin, Mary',   day:'Mon & Thu 3:00 PM', link:'meet.google.com/abc-defg-hij', status:'active' },
+    { subject:'Physics',     tutor:'Mr. James Otieno',  students:'Kevin, Brian',  day:'Tuesday 4:00 PM',   link:'',                              status:'active' },
+    { subject:'English',     tutor:'Ms. Grace Wanjiru', students:'Faith, Peter',  day:'Wednesday 2:00 PM', link:'',                              status:'active' },
+  ];
+  document.getElementById('classesTable').innerHTML = sched.map(c=>`
+    <tr>
+      <td><strong>${c.subject}</strong></td>
+      <td>${c.tutor}</td>
+      <td style="font-size:.85rem;">${c.students}</td>
+      <td>${c.day}</td>
+      <td>${c.link?`<a href="https://${c.link}" target="_blank" style="color:var(--blue);font-size:.85rem;">${c.link}</a>`:`<span class="badge badge-gold">Not Uploaded</span>`}</td>
+      <td><span class="badge badge-green">${c.status}</span></td>
+    </tr>`).join('');
+}
+
+function renderAccounts() {
+  document.getElementById('accountsTable').innerHTML = accounts.map((a,i)=>`
+    <tr>
+      <td><strong>${a.name}</strong></td>
+      <td><span class="badge ${a.role==='student'?'badge-green':a.role==='tutor'?'badge-blue':'badge-red'}">${a.role}</span></td>
+      <td>${a.email}</td>
+      <td><code style="background:#f0f0f0;padding:3px 8px;border-radius:4px;">${a.password}</code></td>
+      <td><a href="https://wa.me/254745365756?text=Hello!%20Your%20Dadris%20Academy%20login%3A%0AEmail%3A%20${encodeURIComponent(a.email)}%0APassword%3A%20${a.password}%0APortal%3A%20${a.role}" target="_blank" class="btn btn-green" style="padding:5px 12px;font-size:.8rem;"><i class="fab fa-whatsapp"></i> Send</a></td>
+    </tr>`).join('');
+}
+
+// ===== ADD / EDIT STUDENTS =====
+function addStudent() {
+  const name=document.getElementById('s-name').value.trim();
+  const phone=document.getElementById('s-phone').value.trim();
+  const email=document.getElementById('s-email').value.trim();
+  const level=document.getElementById('s-level').value;
+  const tutor=document.getElementById('s-tutor').value;
+  const subjects=document.getElementById('s-subjects').value.trim();
+  const balance=parseInt(document.getElementById('s-balance').value)||0;
+  const status=document.getElementById('s-status').value;
+  if(!name||!phone||!email||!level||!tutor||!subjects){alert('Please fill in all required fields.');return;}
+  students.push({name,phone,email,level,subjects,tutor,balance,status});
+  // Auto create account
+  const pwd = name.split(' ')[0].toLowerCase()+Math.floor(Math.random()*900+100);
+  accounts.push({name,role:'student',email,password:pwd});
+  saveData(); closeModal('addStudentModal'); renderStudents(); renderDashboard();
+  showToast(`✅ ${name} added! Auto password: ${pwd}`);
+}
+
+function openEditStudent(i) {
+  const s = students[i];
+  document.getElementById('es-index').value   = i;
+  document.getElementById('es-name').value    = s.name;
+  document.getElementById('es-phone').value   = s.phone;
+  document.getElementById('es-email').value   = s.email;
+  document.getElementById('es-level').value   = s.level;
+  document.getElementById('es-balance').value = s.balance;
+  document.getElementById('es-subjects').value= s.subjects;
+  document.getElementById('es-status').value  = s.status;
+  openModal('editStudentModal');
+}
+
+function saveEditStudent() {
+  const i = parseInt(document.getElementById('es-index').value);
+  students[i].name     = document.getElementById('es-name').value;
+  students[i].phone    = document.getElementById('es-phone').value;
+  students[i].email    = document.getElementById('es-email').value;
+  students[i].level    = document.getElementById('es-level').value;
+  students[i].balance  = parseInt(document.getElementById('es-balance').value)||0;
+  students[i].subjects = document.getElementById('es-subjects').value;
+  students[i].status   = document.getElementById('es-status').value;
+  saveData(); closeModal('editStudentModal'); renderStudents(); renderDashboard();
+  showToast('✅ Student updated!');
+}
+
+function deleteStudent(i) {
+  if(!confirm(`Delete ${students[i].name}? This cannot be undone.`))return;
+  students.splice(i,1); saveData(); renderStudents(); renderDashboard();
+  showToast('🗑️ Student deleted.');
+}
+
+function filterStudents(q) {
+  const rows = document.querySelectorAll('#studentsTable tr');
+  rows.forEach(r=>{ r.style.display = r.textContent.toLowerCase().includes(q.toLowerCase())?'':'none'; });
+}
+
+// ===== ADD TUTOR =====
+function addTutor() {
+  const name=document.getElementById('t-name').value.trim();
+  const phone=document.getElementById('t-phone').value.trim();
+  const email=document.getElementById('t-email').value.trim();
+  const subjects=document.getElementById('t-subjects').value.trim();
+  const qual=document.getElementById('t-qual').value.trim();
+  if(!name||!phone||!email||!subjects){alert('Please fill in all required fields.');return;}
+  tutors.push({name,phone,email,subjects,qual,students:0});
+  const pwd = name.split(' ').pop().toLowerCase()+Math.floor(Math.random()*900+100);
+  accounts.push({name,role:'tutor',email,password:pwd});
+  saveData(); closeModal('addTutorModal'); renderTutors(); renderDashboard();
+  showToast(`✅ ${name} added! Auto password: ${pwd}`);
+}
+
+function deleteTutor(i) {
+  if(!confirm(`Delete ${tutors[i].name}?`))return;
+  tutors.splice(i,1); saveData(); renderTutors(); renderDashboard();
+  showToast('🗑️ Tutor deleted.');
+}
+
+// ===== PAYMENTS =====
+function recordPayment() {
+  const student=document.getElementById('p-student').value;
+  const amount=parseInt(document.getElementById('p-amount').value)||0;
+  const method=document.getElementById('p-method').value;
+  const date=document.getElementById('p-date').value;
+  const forField=document.getElementById('p-for').value;
+  const status=document.getElementById('p-status').value;
+  if(!student||!amount||!date){alert('Please fill in student, amount, and date.');return;}
+  payments.unshift({date,student,amount,method,for:forField||'Fees',status});
+  // Update student balance if confirmed
+  if(status==='confirmed'){
+    const s=students.find(x=>x.name===student);
+    if(s) s.balance += amount;
+  }
+  saveData(); closeModal('addPaymentModal'); renderPayments(); renderDashboard();
+  showToast(`✅ Payment of KSh ${amount.toLocaleString()} recorded.`);
+}
+
+function confirmPayment(i) {
+  payments[i].status = 'confirmed';
+  const s = students.find(x=>x.name===payments[i].student);
+  if(s) s.balance += payments[i].amount;
+  saveData(); renderPayments(); renderDashboard();
+  showToast('✅ Payment confirmed and balance updated!');
+}
+
+// ===== CREDENTIALS =====
+function populateTutorDropdowns() {
+  const tutorSel = document.getElementById('s-tutor');
+  if(tutorSel) { tutorSel.innerHTML='<option value="">Select Tutor</option>'+tutors.map(t=>`<option>${t.name}</option>`).join(''); }
+}
+
+document.getElementById('credType').addEventListener('change', function() {
+  const type = this.value;
+  const sel = document.getElementById('credPerson');
+  const list = type==='student' ? students : tutors;
+  sel.innerHTML='<option value="">-- Select --</option>'+list.map(x=>`<option>${x.name}</option>`).join('');
+});
+
+document.getElementById('p-student') && document.addEventListener('DOMContentLoaded', ()=>{
+  document.getElementById('p-student').innerHTML='<option value="">-- Select Student --</option>'+students.map(s=>`<option>${s.name}</option>`).join('');
+});
+
+function generateCredentials() {
+  const type = document.getElementById('credType').value;
+  const person = document.getElementById('credPerson').value;
+  if(!person){alert('Please select a person.');return;}
+  const existing = accounts.find(a=>a.name===person&&a.role===type);
+  if(existing){
+    showCredResult(existing.email, existing.password, type, person);
+  } else {
+    const list = type==='student'?students:tutors;
+    const p = list.find(x=>x.name===person);
+    const pwd = person.split(' ')[0].toLowerCase()+Math.floor(Math.random()*900+100);
+    const acc = {name:person, role:type, email:p?p.email:person.toLowerCase().replace(/\s+/g,'.')+('@dadrisacademy.com'), password:pwd};
+    accounts.push(acc); saveData(); renderAccounts();
+    showCredResult(acc.email, acc.password, type, person);
+  }
+}
+
+function showCredResult(email, pwd, role, name) {
+  const text = `Name: ${name}\nRole: ${role}\nEmail: ${email}\nPassword: ${pwd}\nPortal: https://dadrisacademy.com/${role}-portal.html\n\nLogin at: login.html`;
+  document.getElementById('credText').innerText = text;
+  document.getElementById('credResult').style.display = 'block';
+  const waMsg = encodeURIComponent(`Hello ${name}! 👋\n\nYour Dadris Designers Academy login details:\n📧 Email: ${email}\n🔑 Password: ${pwd}\n🌐 Login at our website and select "${role}"\n\nWelcome to Dadris Academy! 🎓`);
+  document.getElementById('credWaLink').href = `https://wa.me/?text=${waMsg}`;
+}
+
+function copyCredentials() {
+  const text = document.getElementById('credText').innerText;
+  navigator.clipboard.writeText(text).then(()=>showToast('📋 Copied to clipboard!'));
+}
+
+// ===== MODAL HELPERS =====
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function openAddStudentModal(){ populateTutorDropdowns(); openModal('addStudentModal'); }
+function openAddTutorModal(){ openModal('addTutorModal'); }
+function openAddPaymentModal(){
+  document.getElementById('p-student').innerHTML='<option value="">-- Select Student --</option>'+students.map(s=>`<option>${s.name}</option>`).join('');
+  document.getElementById('p-date').valueAsDate = new Date();
+  openModal('addPaymentModal');
+}
+
+// ===== SECTIONS =====
+const sections = ['dashboard','students','tutors','payments','classes','credentials'];
+const titles   = { dashboard:'Admin Dashboard', students:'All Students', tutors:'All Tutors', payments:'Payment Records', classes:'Classes', credentials:'Login Credentials' };
+const renders  = { dashboard:renderDashboard, students:renderStudents, tutors:renderTutors, payments:renderPayments, classes:renderClasses, credentials:renderAccounts };
+
+function showSection(id, el) {
+  sections.forEach(s=>{ const sec=document.getElementById('sec-'+s); if(sec) sec.style.display=(s===id?'block':'none'); });
+  document.getElementById('pageTitle').textContent = titles[id]||id;
+  document.querySelectorAll('.sidebar-nav a').forEach(a=>a.classList.remove('active'));
+  if(el) el.classList.add('active');
+  if(renders[id]) renders[id]();
+  closeSidebar();
+  return false;
+}
+
+function openSidebar()  { document.getElementById('sidebar').classList.add('open');  document.getElementById('sidebarOverlay').classList.add('open'); }
+function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebarOverlay').classList.remove('open'); }
+function logout() { localStorage.removeItem('ddaUser'); window.location.href='login.html'; }
+function showToast(msg) { const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3500); }
+
+// ===== INIT =====
+renderDashboard();
+</script>
+</body>
+</html>

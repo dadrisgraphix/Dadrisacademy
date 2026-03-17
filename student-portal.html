@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Portal — Dadris Designers Academy</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    .next-class-card {
+      background: linear-gradient(135deg, var(--green), var(--blue));
+      color: #fff; border-radius: var(--radius);
+      padding: 28px; margin-bottom: 24px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    .next-class-card h3 { font-family: var(--font-head); font-size: 1.3rem; margin-bottom: 6px; }
+    .next-class-card p { opacity: .85; font-size: .9rem; margin-bottom: 4px; }
+    .join-btn {
+      background: var(--gold); color: var(--black);
+      padding: 14px 28px; border-radius: 50px;
+      font-weight: 900; font-size: 1rem; cursor: pointer;
+      border: none; display: flex; align-items: center; gap: 8px;
+      text-decoration: none; transition: transform .2s;
+      white-space: nowrap;
+    }
+    .join-btn:hover { transform: scale(1.05); background: #d48c00; }
+    .join-btn.no-link { background: #888; cursor: not-allowed; }
+
+    .subject-chip { display:inline-flex; align-items:center; gap:8px; background:var(--green-light); color:var(--green); padding:8px 16px; border-radius:50px; font-size:.88rem; font-weight:700; margin:4px; }
+    .schedule-row { display:grid; grid-template-columns:1fr 1fr 1fr 1fr auto; gap:12px; align-items:center; padding:14px 16px; border-bottom:1px solid #f0f0f0; font-size:.9rem; }
+    .schedule-row:last-child { border-bottom:none; }
+    .schedule-row.header { background:var(--gray); font-size:.78rem; font-weight:700; color:var(--gray-mid); text-transform:uppercase; border-radius:8px 8px 0 0; }
+
+    .balance-card { background:linear-gradient(135deg,var(--green-dark),var(--green)); color:#fff; border-radius:var(--radius); padding:24px; }
+    .balance-card .amount { font-size:2.4rem; font-weight:900; font-family:var(--font-head); }
+    .balance-card .label { font-size:.85rem; opacity:.8; margin-bottom:4px; }
+
+    @media (max-width:640px) {
+      .schedule-row { grid-template-columns:1fr 1fr; font-size:.8rem; }
+      .schedule-row .col-tutor, .schedule-row .col-day { display:none; }
+    }
+  </style>
+</head>
+<body>
+<div class="portal-wrapper">
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <img src="logo.jpg" alt="Logo"/>
+      <span>Dadris Academy</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#dashboard" class="active" onclick="showSection('dashboard',this)"><span class="icon">📊</span> Dashboard</a>
+      <a href="#classes"   onclick="showSection('classes',this)"><span class="icon">🎥</span> My Classes</a>
+      <a href="#subjects"  onclick="showSection('subjects',this)"><span class="icon">📚</span> My Subjects</a>
+      <a href="#balance"   onclick="showSection('balance',this)"><span class="icon">💳</span> Balance</a>
+      <a href="#schedule"  onclick="showSection('schedule',this)"><span class="icon">📅</span> Schedule</a>
+      <a href="login.html" onclick="logout()" style="margin-top:auto;color:#ff6b6b;"><span class="icon">🚪</span> Logout</a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="avatar" id="sidebarAvatar">S</div>
+      <div><div class="uname" id="sidebarName">Student</div><div style="font-size:.75rem;color:#666;">Student Portal</div></div>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <!-- MAIN -->
+  <div class="portal-main">
+    <div class="portal-topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="menu-btn" onclick="openSidebar()"><i class="fas fa-bars"></i></button>
+        <h2 id="pageTitle">Dashboard</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="font-size:.85rem;color:var(--gray-mid);" id="topbarName"></span>
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;" id="topbarAvatar">S</div>
+      </div>
+    </div>
+
+    <div class="portal-content">
+
+      <!-- === DASHBOARD === -->
+      <div id="sec-dashboard">
+        <div class="stat-cards">
+          <div class="stat-card"><div class="sc-icon sc-green"><i class="fas fa-book"></i></div><div class="sc-num" id="sc-subjects">3</div><div class="sc-label">Subjects Enrolled</div></div>
+          <div class="stat-card"><div class="sc-icon sc-blue"><i class="fas fa-video"></i></div><div class="sc-num" id="sc-classes">12</div><div class="sc-label">Classes Attended</div></div>
+          <div class="stat-card"><div class="sc-icon sc-gold"><i class="fas fa-wallet"></i></div><div class="sc-num" id="sc-balance">KSh 0</div><div class="sc-label">Account Balance</div></div>
+          <div class="stat-card"><div class="sc-icon sc-red"><i class="fas fa-calendar-alt"></i></div><div class="sc-num" id="sc-next">Today</div><div class="sc-label">Next Class</div></div>
+        </div>
+
+        <!-- NEXT CLASS BANNER -->
+        <div class="next-class-card" id="nextClassBanner">
+          <div>
+            <div style="font-size:.8rem;opacity:.7;margin-bottom:4px;">🔔 UPCOMING CLASS</div>
+            <h3 id="nc-subject">Mathematics</h3>
+            <p>👨‍🏫 Tutor: <span id="nc-tutor">Mr. James Otieno</span></p>
+            <p>📅 <span id="nc-date">Today, Monday 3:00 PM</span></p>
+          </div>
+          <a id="nc-join-btn" href="#" target="_blank" class="join-btn"><i class="fas fa-video"></i> Join Class Now</a>
+        </div>
+
+        <!-- RECENT SCHEDULE -->
+        <div class="table-wrap">
+          <div class="table-header"><h3>📅 This Week's Schedule</h3></div>
+          <div style="padding:8px;">
+            <div class="schedule-row header">
+              <span>Subject</span><span>Day & Time</span><span class="col-tutor">Tutor</span><span>Status</span><span>Action</span>
+            </div>
+            <div id="weekSchedule"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- === MY CLASSES === -->
+      <div id="sec-classes" style="display:none;">
+        <div class="table-wrap">
+          <div class="table-header">
+            <h3>🎥 All My Classes</h3>
+            <span style="font-size:.85rem;color:var(--gray-mid);">Click "Join" when your tutor has uploaded the link</span>
+          </div>
+          <table>
+            <thead><tr><th>Subject</th><th>Tutor</th><th>Date & Time</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="allClassesTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- === MY SUBJECTS === -->
+      <div id="sec-subjects" style="display:none;">
+        <div class="card" style="margin-bottom:20px;">
+          <h3 style="font-family:var(--font-head);margin-bottom:16px;">📚 Enrolled Subjects</h3>
+          <div id="subjectChips"></div>
+        </div>
+        <div class="grid-2" id="subjectCards"></div>
+      </div>
+
+      <!-- === BALANCE === -->
+      <div id="sec-balance" style="display:none;">
+        <div class="grid-2" style="margin-bottom:24px;">
+          <div class="balance-card">
+            <div class="label">Account Balance</div>
+            <div class="amount" id="balanceAmount">KSh 0</div>
+            <div style="margin-top:12px;font-size:.85rem;opacity:.8;">Last updated: <span id="balanceUpdated">—</span></div>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+            <h4 style="font-family:var(--font-head);">💳 Payment Methods</h4>
+            <div style="display:flex;align-items:center;gap:10px;font-size:.9rem;"><span style="font-size:1.3rem;">📱</span><div><strong>M-Pesa</strong><br/><span style="color:var(--gray-mid);font-size:.82rem;">Till/Paybill provided on request</span></div></div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:.9rem;"><span style="font-size:1.3rem;">🏦</span><div><strong>Bank Transfer</strong><br/><span style="color:var(--gray-mid);font-size:.82rem;">Details provided on request</span></div></div>
+            <a href="https://wa.me/254745365756?text=Hello!%20I%20would%20like%20to%20make%20a%20payment." class="btn btn-green" target="_blank" style="margin-top:6px;"><i class="fab fa-whatsapp"></i> WhatsApp to Pay</a>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <div class="table-header"><h3>💰 Payment History</h3></div>
+          <table>
+            <thead><tr><th>Date</th><th>Amount</th><th>Method</th><th>For</th><th>Status</th></tr></thead>
+            <tbody id="paymentTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- === SCHEDULE === -->
+      <div id="sec-schedule" style="display:none;">
+        <div class="table-wrap">
+          <div class="table-header"><h3>📅 Full Class Schedule</h3></div>
+          <table>
+            <thead><tr><th>Day</th><th>Time</th><th>Subject</th><th>Tutor</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="fullScheduleTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- end portal-content -->
+  </div><!-- end portal-main -->
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============ AUTH CHECK ============
+const user = JSON.parse(localStorage.getItem('ddaUser') || 'null');
+if (!user || user.role !== 'student') { window.location.href = 'login.html'; }
+
+// ============ DEMO DATA ============
+// In a real app, this data comes from Firebase
+const studentData = {
+  name: user ? user.name : 'Demo Student',
+  balance: 1500,
+  balanceUpdated: '15 March 2025',
+  subjects: [
+    { name: 'Mathematics', tutor: 'Mr. James Otieno', level: 'Form 2', day: 'Monday & Thursday', time: '3:00 PM – 4:00 PM' },
+    { name: 'Physics',     tutor: 'Mr. James Otieno', level: 'Form 2', day: 'Tuesday',            time: '4:00 PM – 5:00 PM' },
+    { name: 'English',     tutor: 'Ms. Grace Wanjiru',level: 'Form 2', day: 'Wednesday',           time: '2:00 PM – 3:00 PM' },
+  ],
+  classes: [
+    { subject:'Mathematics', tutor:'Mr. James Otieno', date:'Mon 17 Mar 2025', time:'3:00 PM', status:'upcoming', link:'https://meet.google.com/abc-defg-hij' },
+    { subject:'Physics',     tutor:'Mr. James Otieno', date:'Tue 18 Mar 2025', time:'4:00 PM', status:'upcoming', link:'' },
+    { subject:'English',     tutor:'Ms. Grace Wanjiru',date:'Wed 19 Mar 2025', time:'2:00 PM', status:'upcoming', link:'' },
+    { subject:'Mathematics', tutor:'Mr. James Otieno', date:'Thu 13 Mar 2025', time:'3:00 PM', status:'completed', link:'' },
+    { subject:'English',     tutor:'Ms. Grace Wanjiru',date:'Wed 12 Mar 2025', time:'2:00 PM', status:'completed', link:'' },
+  ],
+  payments: [
+    { date:'1 Mar 2025',  amount:'KSh 4,500', method:'M-Pesa',       for:'March Fees',   status:'confirmed' },
+    { date:'1 Feb 2025',  amount:'KSh 4,500', method:'Bank Transfer', for:'Feb Fees',     status:'confirmed' },
+    { date:'15 Jan 2025', amount:'KSh 2,000', method:'Cash',          for:'Extra Classes',status:'confirmed' },
+  ]
+};
+
+// ============ INIT UI ============
+function init() {
+  const initials = studentData.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('sidebarAvatar').textContent = initials;
+  document.getElementById('sidebarName').textContent   = studentData.name;
+  document.getElementById('topbarAvatar').textContent  = initials;
+  document.getElementById('topbarName').textContent    = studentData.name;
+
+  // Stat cards
+  document.getElementById('sc-subjects').textContent = studentData.subjects.length;
+  document.getElementById('sc-classes').textContent  = studentData.classes.filter(c=>c.status==='completed').length;
+  document.getElementById('sc-balance').textContent  = 'KSh '+studentData.balance.toLocaleString();
+  document.getElementById('balanceAmount').textContent = 'KSh '+studentData.balance.toLocaleString();
+  document.getElementById('balanceUpdated').textContent = studentData.balanceUpdated;
+
+  // Next class
+  const nextClass = studentData.classes.find(c=>c.status==='upcoming');
+  if (nextClass) {
+    document.getElementById('nc-subject').textContent = nextClass.subject;
+    document.getElementById('nc-tutor').textContent   = nextClass.tutor;
+    document.getElementById('nc-date').textContent    = nextClass.date + ' ' + nextClass.time;
+    document.getElementById('sc-next').textContent    = nextClass.date.split(' ')[0];
+    const joinBtn = document.getElementById('nc-join-btn');
+    if (nextClass.link) { joinBtn.href = nextClass.link; joinBtn.classList.remove('no-link'); }
+    else { joinBtn.href = '#'; joinBtn.classList.add('no-link'); joinBtn.title = 'Tutor has not uploaded the link yet'; }
+  }
+
+  // Week schedule
+  const weekHtml = studentData.classes.filter(c=>c.status==='upcoming').map(c=>`
+    <div class="schedule-row">
+      <span><strong>${c.subject}</strong></span>
+      <span>${c.date} ${c.time}</span>
+      <span class="col-tutor">${c.tutor}</span>
+      <span><span class="badge badge-blue">Upcoming</span></span>
+      <span>${c.link ? `<a href="${c.link}" target="_blank" class="btn btn-green" style="padding:6px 14px;font-size:.8rem;"><i class="fas fa-video"></i> Join</a>` : `<span class="badge badge-gold">Link Pending</span>`}</span>
+    </div>`).join('');
+  document.getElementById('weekSchedule').innerHTML = weekHtml || '<div style="padding:20px;text-align:center;color:var(--gray-mid);">No upcoming classes this week.</div>';
+
+  // All classes table
+  document.getElementById('allClassesTable').innerHTML = studentData.classes.map(c=>`
+    <tr>
+      <td><strong>${c.subject}</strong></td>
+      <td>${c.tutor}</td>
+      <td>${c.date} ${c.time}</td>
+      <td><span class="badge ${c.status==='upcoming'?'badge-blue':'badge-green'}">${c.status==='upcoming'?'Upcoming':'Completed'}</span></td>
+      <td>${c.link && c.status==='upcoming' ? `<a href="${c.link}" target="_blank" class="btn btn-green" style="padding:6px 14px;font-size:.8rem;"><i class="fas fa-video"></i> Join</a>` : c.status==='completed' ? '<span style="color:var(--gray-mid);font-size:.85rem;">Done</span>' : '<span class="badge badge-gold">Awaiting Link</span>'}</td>
+    </tr>`).join('');
+
+  // Subjects
+  document.getElementById('subjectChips').innerHTML = studentData.subjects.map(s=>`<span class="subject-chip"><i class="fas fa-book"></i> ${s.name}</span>`).join('');
+  document.getElementById('subjectCards').innerHTML = studentData.subjects.map(s=>`
+    <div class="card">
+      <h4 style="font-family:var(--font-head);margin-bottom:8px;color:var(--green);">${s.name}</h4>
+      <p style="font-size:.88rem;color:var(--gray-mid);margin-bottom:6px;">👨‍🏫 ${s.tutor}</p>
+      <p style="font-size:.88rem;color:var(--gray-mid);margin-bottom:6px;">📅 ${s.day}</p>
+      <p style="font-size:.88rem;color:var(--gray-mid);">⏰ ${s.time}</p>
+    </div>`).join('');
+
+  // Payment table
+  document.getElementById('paymentTable').innerHTML = studentData.payments.map(p=>`
+    <tr><td>${p.date}</td><td><strong>${p.amount}</strong></td><td>${p.method}</td><td>${p.for}</td><td><span class="badge badge-green">${p.status}</span></td></tr>`).join('');
+
+  // Full schedule
+  document.getElementById('fullScheduleTable').innerHTML = studentData.subjects.flatMap(s=>['Monday','Tuesday','Wednesday','Thursday','Friday'].filter(d=>s.day.includes(d)).map(d=>`
+    <tr><td>${d}</td><td>${s.time}</td><td><strong>${s.name}</strong></td><td>${s.tutor}</td><td><span class="badge badge-blue">Recurring</span></td><td><span class="badge badge-gold">Link on class day</span></td></tr>`)).join('');
+}
+
+// ============ SECTION NAVIGATION ============
+const sections = ['dashboard','classes','subjects','balance','schedule'];
+const titles   = { dashboard:'Dashboard', classes:'My Classes', subjects:'My Subjects', balance:'Balance & Payments', schedule:'Class Schedule' };
+
+function showSection(id, el) {
+  sections.forEach(s => {
+    const sec = document.getElementById('sec-'+s);
+    if (sec) sec.style.display = (s===id ? 'block' : 'none');
+  });
+  document.getElementById('pageTitle').textContent = titles[id] || id;
+  document.querySelectorAll('.sidebar-nav a').forEach(a=>a.classList.remove('active'));
+  if (el) el.classList.add('active');
+  closeSidebar();
+  return false;
+}
+
+function openSidebar()  { document.getElementById('sidebar').classList.add('open');  document.getElementById('sidebarOverlay').classList.add('open'); }
+function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebarOverlay').classList.remove('open'); }
+function logout() { localStorage.removeItem('ddaUser'); window.location.href='login.html'; }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3000);
+}
+
+init();
+</script>
+</body>
+</html>

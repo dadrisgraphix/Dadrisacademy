@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tutor Portal — Dadris Designers Academy</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<div class="portal-wrapper">
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <img src="logo.jpg" alt="Logo"/>
+      <span>Dadris Academy</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="active" onclick="showSection('dashboard',this)"><span class="icon">📊</span> Dashboard</a>
+      <a href="#" onclick="showSection('upload',this)"><span class="icon">🔗</span> Upload Class Link</a>
+      <a href="#" onclick="showSection('students',this)"><span class="icon">🎓</span> My Students</a>
+      <a href="#" onclick="showSection('schedule',this)"><span class="icon">📅</span> My Schedule</a>
+      <a href="login.html" onclick="logout()"><span class="icon">🚪</span> Logout</a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="avatar" id="sidebarAvatar">T</div>
+      <div><div class="uname" id="sidebarName">Tutor</div><div style="font-size:.75rem;color:#666;">Tutor Portal</div></div>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <div class="portal-main">
+    <div class="portal-topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="menu-btn" onclick="openSidebar()"><i class="fas fa-bars"></i></button>
+        <h2 id="pageTitle">Tutor Dashboard</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="font-size:.85rem;color:var(--gray-mid);" id="topbarName"></span>
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;" id="topbarAvatar">T</div>
+      </div>
+    </div>
+
+    <div class="portal-content">
+
+      <!-- DASHBOARD -->
+      <div id="sec-dashboard">
+        <div class="stat-cards">
+          <div class="stat-card"><div class="sc-icon sc-green"><i class="fas fa-users"></i></div><div class="sc-num">8</div><div class="sc-label">My Students</div></div>
+          <div class="stat-card"><div class="sc-icon sc-blue"><i class="fas fa-video"></i></div><div class="sc-num">24</div><div class="sc-label">Classes This Month</div></div>
+          <div class="stat-card"><div class="sc-icon sc-gold"><i class="fas fa-book"></i></div><div class="sc-num">3</div><div class="sc-label">Subjects Teaching</div></div>
+          <div class="stat-card"><div class="sc-icon sc-red"><i class="fas fa-calendar-check"></i></div><div class="sc-num">2</div><div class="sc-label">Classes Today</div></div>
+        </div>
+
+        <!-- TODAY'S CLASSES -->
+        <div class="table-wrap" style="margin-bottom:24px;">
+          <div class="table-header">
+            <h3>📅 Today's Classes</h3>
+            <button class="btn btn-green" style="padding:8px 18px;font-size:.85rem;" onclick="showSection('upload',null)"><i class="fas fa-link"></i> Upload Meet Link</button>
+          </div>
+          <table>
+            <thead><tr><th>Time</th><th>Subject</th><th>Students</th><th>Meet Link</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>3:00 PM</td>
+                <td><strong>Mathematics</strong></td>
+                <td>Kevin M., Mary W.</td>
+                <td><span class="badge badge-green">Link Uploaded ✓</span></td>
+                <td><a href="https://meet.google.com/abc-defg-hij" target="_blank" class="btn btn-green" style="padding:6px 14px;font-size:.8rem;"><i class="fas fa-video"></i> Start Class</a></td>
+              </tr>
+              <tr>
+                <td>4:00 PM</td>
+                <td><strong>Physics</strong></td>
+                <td>Kevin M.</td>
+                <td><span class="badge badge-red">No Link Yet</span></td>
+                <td><button class="btn btn-gold" style="padding:6px 14px;font-size:.8rem;" onclick="showSection('upload',null)"><i class="fas fa-upload"></i> Upload Link</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- NOTICE -->
+        <div style="background:var(--gold-light);border-left:4px solid var(--gold);border-radius:var(--radius);padding:18px 20px;">
+          <strong style="color:#a86c00;">💡 How to upload a class link:</strong>
+          <ol style="margin-top:8px;padding-left:20px;font-size:.9rem;color:#555;line-height:2;">
+            <li>Go to <strong>Google Meet</strong> (meet.google.com)</li>
+            <li>Create a new meeting and copy the link</li>
+            <li>Click <strong>"Upload Class Link"</strong> in the menu on the left</li>
+            <li>Select the class and paste the Google Meet link</li>
+            <li>Students will see a <strong>"Join Class"</strong> button automatically</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- UPLOAD CLASS LINK -->
+      <div id="sec-upload" style="display:none;">
+        <div class="card" style="max-width:600px;">
+          <h3 style="font-family:var(--font-head);margin-bottom:6px;">🔗 Upload Google Meet Link</h3>
+          <p style="color:var(--gray-mid);font-size:.9rem;margin-bottom:24px;">Upload the meeting link for your class so students can join with one click.</p>
+
+          <div id="uploadSuccess" style="display:none;padding:14px;background:var(--green-light);border-radius:8px;color:var(--green);font-weight:700;margin-bottom:18px;">✅ Link uploaded successfully! Students can now see the "Join Class" button.</div>
+
+          <div class="form-group">
+            <label>Select Subject / Class *</label>
+            <select id="uploadSubject">
+              <option value="">-- Select your class --</option>
+              <option value="math-mon">Mathematics — Monday 3:00 PM</option>
+              <option value="math-thu">Mathematics — Thursday 3:00 PM</option>
+              <option value="physics-tue">Physics — Tuesday 4:00 PM</option>
+              <option value="english-wed">English — Wednesday 2:00 PM</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Class Date *</label>
+            <input type="date" id="uploadDate"/>
+          </div>
+          <div class="form-group">
+            <label>Google Meet Link *</label>
+            <input type="url" id="uploadLink" placeholder="https://meet.google.com/xxx-yyyy-zzz"/>
+            <div style="margin-top:6px;font-size:.8rem;color:var(--gray-mid);">Tip: Go to meet.google.com → "New Meeting" → Copy the link and paste it here</div>
+          </div>
+          <div class="form-group">
+            <label>Notes for Students (optional)</label>
+            <textarea id="uploadNotes" placeholder="e.g. Please have your textbook page 45 ready..."></textarea>
+          </div>
+          <button class="btn btn-green" onclick="uploadLink()" style="width:100%;justify-content:center;"><i class="fas fa-upload"></i> Upload Link</button>
+        </div>
+
+        <!-- UPLOADED LINKS TABLE -->
+        <div class="table-wrap" style="margin-top:28px;">
+          <div class="table-header"><h3>📋 Recently Uploaded Links</h3></div>
+          <table>
+            <thead><tr><th>Subject</th><th>Date</th><th>Link</th><th>Uploaded At</th></tr></thead>
+            <tbody id="uploadedLinksTable">
+              <tr>
+                <td><strong>Mathematics</strong></td>
+                <td>Mon 17 Mar 2025</td>
+                <td><a href="https://meet.google.com/abc-defg-hij" target="_blank" style="color:var(--blue);">meet.google.com/abc-defg-hij</a></td>
+                <td>Today, 2:30 PM</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MY STUDENTS -->
+      <div id="sec-students" style="display:none;">
+        <div class="table-wrap">
+          <div class="table-header"><h3>🎓 My Students</h3></div>
+          <table>
+            <thead><tr><th>Name</th><th>Level</th><th>Subjects</th><th>Balance</th><th>Contact</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Kevin Mutua</strong></td><td>Form 2</td><td>Maths, Physics</td><td><span class="badge badge-green">KSh 1,500</span></td><td><a href="https://wa.me/254700000001" target="_blank" class="btn btn-green" style="padding:5px 12px;font-size:.8rem;"><i class="fab fa-whatsapp"></i></a></td></tr>
+              <tr><td><strong>Mary Wanjiku</strong></td><td>Form 2</td><td>Maths</td><td><span class="badge badge-red">KSh 0</span></td><td><a href="https://wa.me/254700000002" target="_blank" class="btn btn-green" style="padding:5px 12px;font-size:.8rem;"><i class="fab fa-whatsapp"></i></a></td></tr>
+              <tr><td><strong>Brian Oloo</strong></td><td>Form 3</td><td>Physics</td><td><span class="badge badge-gold">KSh 500</span></td><td><a href="https://wa.me/254700000003" target="_blank" class="btn btn-green" style="padding:5px 12px;font-size:.8rem;"><i class="fab fa-whatsapp"></i></a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SCHEDULE -->
+      <div id="sec-schedule" style="display:none;">
+        <div class="table-wrap">
+          <div class="table-header"><h3>📅 My Teaching Schedule</h3></div>
+          <table>
+            <thead><tr><th>Day</th><th>Time</th><th>Subject</th><th>Students</th><th>Type</th></tr></thead>
+            <tbody>
+              <tr><td>Monday</td><td>3:00–4:00 PM</td><td><strong>Mathematics</strong></td><td>Kevin, Mary</td><td><span class="badge badge-blue">Group</span></td></tr>
+              <tr><td>Tuesday</td><td>4:00–5:00 PM</td><td><strong>Physics</strong></td><td>Kevin, Brian</td><td><span class="badge badge-blue">Group</span></td></tr>
+              <tr><td>Wednesday</td><td>2:00–3:00 PM</td><td><strong>English</strong></td><td>Assigned students</td><td><span class="badge badge-green">Group</span></td></tr>
+              <tr><td>Thursday</td><td>3:00–4:00 PM</td><td><strong>Mathematics</strong></td><td>Kevin, Mary</td><td><span class="badge badge-blue">Group</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const user = JSON.parse(localStorage.getItem('ddaUser') || 'null');
+if (!user || user.role !== 'tutor') { window.location.href = 'login.html'; }
+
+function init() {
+  const name = user ? user.name : 'Demo Tutor';
+  const initials = name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('sidebarAvatar').textContent = initials;
+  document.getElementById('sidebarName').textContent   = name;
+  document.getElementById('topbarAvatar').textContent  = initials;
+  document.getElementById('topbarName').textContent    = name;
+  // Set today's date as default
+  document.getElementById('uploadDate').valueAsDate = new Date();
+}
+
+const sections = ['dashboard','upload','students','schedule'];
+const titles   = { dashboard:'Tutor Dashboard', upload:'Upload Class Link', students:'My Students', schedule:'My Schedule' };
+
+function showSection(id, el) {
+  sections.forEach(s => { const sec=document.getElementById('sec-'+s); if(sec) sec.style.display=(s===id?'block':'none'); });
+  document.getElementById('pageTitle').textContent = titles[id]||id;
+  document.querySelectorAll('.sidebar-nav a').forEach(a=>a.classList.remove('active'));
+  if(el) el.classList.add('active');
+  closeSidebar();
+  return false;
+}
+
+function uploadLink() {
+  const subject = document.getElementById('uploadSubject').value;
+  const date    = document.getElementById('uploadDate').value;
+  const link    = document.getElementById('uploadLink').value;
+  if (!subject || !date || !link) { alert('Please fill in the subject, date, and meeting link.'); return; }
+  if (!link.includes('meet.google.com')) { alert('Please enter a valid Google Meet link (e.g. https://meet.google.com/xxx-yyy-zzz)'); return; }
+
+  // Save to localStorage (in real app: save to Firebase)
+  const uploads = JSON.parse(localStorage.getItem('classLinks') || '[]');
+  uploads.push({ subject, date, link, uploadedAt: new Date().toLocaleString() });
+  localStorage.setItem('classLinks', JSON.stringify(uploads));
+
+  document.getElementById('uploadSuccess').style.display = 'block';
+  document.getElementById('uploadLink').value = '';
+  document.getElementById('uploadSubject').value = '';
+
+  // Add to table
+  const tbody = document.getElementById('uploadedLinksTable');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><strong>${subject}</strong></td><td>${date}</td><td><a href="${link}" target="_blank" style="color:var(--blue);">${link.replace('https://','')}</a></td><td>Just now</td>`;
+  tbody.insertBefore(tr, tbody.firstChild);
+
+  showToast('✅ Link uploaded! Students can now join.');
+  setTimeout(()=>document.getElementById('uploadSuccess').style.display='none', 5000);
+}
+
+function openSidebar()  { document.getElementById('sidebar').classList.add('open');  document.getElementById('sidebarOverlay').classList.add('open'); }
+function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebarOverlay').classList.remove('open'); }
+function logout() { localStorage.removeItem('ddaUser'); window.location.href='login.html'; }
+function showToast(msg) { const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3000); }
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us — Dadris Designers Academy</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      color:#fff; padding:80px 5% 60px; text-align:center;
+    }
+    .page-hero h1 { font-family:var(--font-head); font-size:clamp(2rem,5vw,3rem); margin-bottom:12px; }
+    .page-hero p { opacity:.9; font-size:1.05rem; }
+    .breadcrumb { font-size:.85rem; opacity:.7; margin-bottom:16px; }
+    .breadcrumb a { color:#fff; }
+
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+    .about-img-wrap { position:relative; }
+    .about-img-wrap img { border-radius:var(--radius); width:100%; box-shadow:var(--shadow); }
+    .about-badge {
+      position:absolute; bottom:-20px; right:-20px;
+      background:var(--gold); color:var(--black);
+      padding:16px 22px; border-radius:var(--radius);
+      font-weight:800; text-align:center; box-shadow:var(--shadow);
+    }
+    .about-badge .big { font-size:2rem; font-family:var(--font-head); display:block; }
+    .about-text h2 { font-family:var(--font-head); font-size:1.9rem; margin-bottom:14px; }
+    .about-text p { color:#555; line-height:1.8; margin-bottom:14px; }
+    .value-list li { display:flex; align-items:center; gap:10px; margin-bottom:10px; font-size:.95rem; }
+    .value-list li .check { color:var(--green); font-size:1rem; }
+
+    .mission-vision { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+    .mv-card { border-radius:var(--radius); padding:28px; }
+    .mv-card.mission { background:var(--green); color:#fff; }
+    .mv-card.vision  { background:var(--gold); color:var(--black); }
+    .mv-card h3 { font-family:var(--font-head); font-size:1.2rem; margin-bottom:10px; }
+    .mv-card p { font-size:.95rem; line-height:1.7; opacity:.92; }
+
+    .tutor-full { display:flex; align-items:center; gap:16px; }
+    .tutor-full .avatar { width:60px; height:60px; border-radius:50%; background:var(--green-light); color:var(--green); display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0; }
+    .tutor-full h4 { font-family:var(--font-head); margin-bottom:2px; }
+    .tutor-full .sub { font-size:.82rem; color:var(--gray-mid); }
+
+    @media (max-width:768px) {
+      .about-grid { grid-template-columns:1fr; }
+      .about-img-wrap { display:none; }
+      .mission-vision { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="logo.jpg" alt="Logo"/>
+    <span>Dadris Designers<br/>Academy</span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="about.html" class="active">About</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html" class="btn btn-green">Login Portal</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-hero">
+  <div class="breadcrumb"><a href="index.html">Home</a> › About Us</div>
+  <h1>About Dadris Designers Academy</h1>
+  <p>Empowering students through quality, accessible online education</p>
+</div>
+
+<!-- ABOUT STORY -->
+<section>
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <img src="logo.jpg" alt="Dadris Academy" style="max-width:380px;margin:auto;"/>
+      <div class="about-badge"><span class="big">5+</span> Years of Excellence</div>
+    </div>
+    <div class="about-text">
+      <h2>Who We Are</h2>
+      <p>Dadris Designers Academy is a premier online tutoring platform based in Nairobi, Kenya. We specialise in providing high-quality, personalised academic support for Primary and High School students across Kenya.</p>
+      <p>Our experienced tutors deliver live interactive classes via Google Meet, ensuring every student gets the attention and guidance they deserve — from the comfort of their own home.</p>
+      <ul class="value-list">
+        <li><span class="check"><i class="fas fa-check-circle"></i></span> Qualified and experienced tutors</li>
+        <li><span class="check"><i class="fas fa-check-circle"></i></span> Live interactive Google Meet sessions</li>
+        <li><span class="check"><i class="fas fa-check-circle"></i></span> Personalised learning plans</li>
+        <li><span class="check"><i class="fas fa-check-circle"></i></span> Affordable and flexible payment options</li>
+        <li><span class="check"><i class="fas fa-check-circle"></i></span> Easy-to-use student and tutor portals</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION & VISION -->
+<section class="alt-bg">
+  <div class="section-title">
+    <h2>Our Mission &amp; Vision</h2>
+    <div class="underline"></div>
+  </div>
+  <div class="mission-vision">
+    <div class="mv-card mission">
+      <h3>🎯 Our Mission</h3>
+      <p>To provide every Kenyan student with access to qualified, engaging, and affordable online tutoring that builds confidence and academic excellence.</p>
+    </div>
+    <div class="mv-card vision">
+      <h3>🔭 Our Vision</h3>
+      <p>To become Kenya's leading online academy, transforming how students learn and helping every child reach their fullest academic potential.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TUTORS -->
+<section>
+  <div class="section-title">
+    <h2>Meet Our Team of Tutors</h2>
+    <p>Dedicated educators with a passion for student success</p>
+    <div class="underline"></div>
+  </div>
+  <div class="grid-2">
+    <div class="card"><div class="tutor-full">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--green);flex-shrink:0;"/>
+      <div><h4>Mr. James Otieno</h4><div class="sub">Mathematics &amp; Physics — High School</div><span class="badge badge-green" style="margin-top:6px;">B.Ed Mathematics</span></div>
+    </div></div>
+    <div class="card"><div class="tutor-full">
+      <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=80&h=80&fit=crop&crop=face" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--green);flex-shrink:0;"/>
+      <div><h4>Ms. Grace Wanjiru</h4><div class="sub">English &amp; Kiswahili — All Levels</div><span class="badge badge-blue" style="margin-top:6px;">B.Ed Languages</span></div>
+    </div></div>
+    <div class="card"><div class="tutor-full">
+      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--green);flex-shrink:0;"/>
+      <div><h4>Mr. Brian Kamau</h4><div class="sub">Science &amp; Biology — Primary &amp; HS</div><span class="badge badge-gold" style="margin-top:6px;">B.Sc Biology</span></div>
+    </div></div>
+    <div class="card"><div class="tutor-full">
+      <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--green);flex-shrink:0;"/>
+      <div><h4>Ms. Faith Mutua</h4><div class="sub">Chemistry &amp; Agriculture — High School</div><span class="badge badge-red" style="margin-top:6px;">B.Sc Chemistry</span></div>
+    </div></div>
+    <div class="card"><div class="tutor-full">
+      <img src="https://images.unsplash.com/photo-1463453091185-61582044d556?w=80&h=80&fit=crop&crop=face" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--green);flex-shrink:0;"/>
+      <div><h4>Mr. Peter Mwangi</h4><div class="sub">History &amp; Geography — High School</div><span class="badge badge-green" style="margin-top:6px;">B.A History</span></div>
+    </div></div>
+    <div class="card"><div class="tutor-full">
+      <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=80&h=80&fit=crop&crop=face" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--green);flex-shrink:0;"/>
+      <div><h4>Ms. Amina Hassan</h4><div class="sub">Mathematics — Primary</div><span class="badge badge-blue" style="margin-top:6px;">B.Ed Primary</span></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="alt-bg">
+  <div class="section-title">
+    <h2>Our Core Values</h2>
+    <div class="underline"></div>
+  </div>
+  <div class="grid-3">
+    <div class="card" style="text-align:center;">
+      <div style="font-size:2.5rem;margin-bottom:14px;">🌟</div>
+      <h3 style="font-family:var(--font-head);margin-bottom:8px;">Excellence</h3>
+      <p style="color:var(--gray-mid);font-size:.92rem;">We hold ourselves to the highest standards in teaching and student support.</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div style="font-size:2.5rem;margin-bottom:14px;">🤝</div>
+      <h3 style="font-family:var(--font-head);margin-bottom:8px;">Integrity</h3>
+      <p style="color:var(--gray-mid);font-size:.92rem;">Honest, transparent communication with students, parents, and tutors.</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div style="font-size:2.5rem;margin-bottom:14px;">💡</div>
+      <h3 style="font-family:var(--font-head);margin-bottom:8px;">Innovation</h3>
+      <p style="color:var(--gray-mid);font-size:.92rem;">Using technology to make learning more engaging and accessible.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-logo"><img src="logo.jpg" alt="Logo"/><span>Dadris Designers Academy</span></div>
+      <p>Quality online tutoring for Primary and High School students in Kenya.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a><br/><a href="about.html">About Us</a><br/><a href="services.html">Services</a><br/><a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>📞 0745 365 756</p>
+      <p>✉️ dadrisdesigners@gmail.com</p>
+      <p>📍 Nairobi, Kenya</p>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2025 Dadris Designers Academy. All rights reserved.</div>
+</footer>
+
+<div class="float-buttons">
+  <a href="https://wa.me/254745365756" class="float-btn float-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  <a href="tel:+254745365756" class="float-btn float-call"><i class="fas fa-phone"></i></a>
+</div>
+<script>function toggleMenu(){document.getElementById('navLinks').classList.toggle('open');}</script>
+</body>
+</html>

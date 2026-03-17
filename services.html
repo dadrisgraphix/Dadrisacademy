@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Services — Dadris Designers Academy</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    .page-hero { background:linear-gradient(135deg,var(--green-dark),var(--green)); color:#fff; padding:80px 5% 60px; text-align:center; }
+    .page-hero h1 { font-family:var(--font-head); font-size:clamp(2rem,5vw,3rem); margin-bottom:12px; }
+    .breadcrumb { font-size:.85rem; opacity:.7; margin-bottom:16px; }
+    .breadcrumb a { color:#fff; }
+
+    .service-card { display:flex; gap:20px; align-items:flex-start; }
+    .service-icon { width:56px; height:56px; border-radius:12px; background:var(--green-light); color:var(--green); display:flex; align-items:center; justify-content:center; font-size:1.5rem; flex-shrink:0; }
+    .service-body h3 { font-family:var(--font-head); margin-bottom:6px; }
+    .service-body p { color:var(--gray-mid); font-size:.92rem; line-height:1.7; }
+
+    .pricing-card { text-align:center; border:2px solid #e0e0e0; transition:all .3s; }
+    .pricing-card.featured { border-color:var(--green); }
+    .pricing-card .plan-badge { background:var(--green); color:#fff; font-size:.78rem; font-weight:700; padding:4px 14px; border-radius:50px; display:inline-block; margin-bottom:12px; }
+    .pricing-card h3 { font-family:var(--font-head); font-size:1.3rem; margin-bottom:8px; }
+    .pricing-card .price { font-size:2.4rem; font-weight:900; color:var(--green); }
+    .pricing-card .price span { font-size:1rem; color:var(--gray-mid); font-weight:400; }
+    .pricing-card ul { margin:16px 0; text-align:left; }
+    .pricing-card ul li { padding:7px 0; border-bottom:1px solid #f0f0f0; font-size:.9rem; display:flex; align-items:center; gap:8px; }
+    .pricing-card ul li i { color:var(--green); }
+
+    .how-step { display:flex; gap:16px; align-items:flex-start; margin-bottom:28px; }
+    .step-num { width:44px; height:44px; border-radius:50%; background:var(--green); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1.1rem; flex-shrink:0; }
+    .how-step h4 { font-family:var(--font-head); margin-bottom:4px; }
+    .how-step p { color:var(--gray-mid); font-size:.9rem; line-height:1.7; }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="logo.jpg" alt="Logo"/>
+    <span>Dadris Designers<br/>Academy</span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html" class="active">Services</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html" class="btn btn-green">Login Portal</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-hero">
+  <div class="breadcrumb"><a href="index.html">Home</a> › Services</div>
+  <h1>Our Services</h1>
+  <p>Everything your child needs to succeed academically</p>
+</div>
+
+<!-- SERVICES LIST -->
+<section>
+  <div class="section-title">
+    <h2>What We Offer</h2>
+    <p>Comprehensive tutoring services for Primary and High School</p>
+    <div class="underline"></div>
+  </div>
+  <div class="grid-2">
+    <div class="card service-card">
+      <div class="service-icon"><i class="fas fa-video"></i></div>
+      <div class="service-body">
+        <h3>Live Online Classes</h3>
+        <p>Interactive one-on-one and group sessions via Google Meet with experienced tutors. Join classes with a single click from your student portal.</p>
+      </div>
+    </div>
+    <div class="card service-card">
+      <div class="service-icon"><i class="fas fa-book-open"></i></div>
+      <div class="service-body">
+        <h3>Primary School Tutoring</h3>
+        <p>Comprehensive support for Class 1–8. We cover all subjects including Mathematics, English, Kiswahili, Science, and Social Studies.</p>
+      </div>
+    </div>
+    <div class="card service-card">
+      <div class="service-icon"><i class="fas fa-graduation-cap"></i></div>
+      <div class="service-body">
+        <h3>High School Tutoring</h3>
+        <p>Expert tutoring for Form 1–4. All KCSE subjects covered including Sciences, Humanities, Languages, and Technical subjects.</p>
+      </div>
+    </div>
+    <div class="card service-card">
+      <div class="service-icon"><i class="fas fa-clipboard-check"></i></div>
+      <div class="service-body">
+        <h3>Exam Preparation</h3>
+        <p>KCPE and KCSE focused revision sessions. Past paper practice, timed tests, and exam technique coaching.</p>
+      </div>
+    </div>
+    <div class="card service-card">
+      <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+      <div class="service-body">
+        <h3>Progress Monitoring</h3>
+        <p>Regular performance reports sent to parents. Track your child's improvement and attendance through the student portal.</p>
+      </div>
+    </div>
+    <div class="card service-card">
+      <div class="service-icon"><i class="fas fa-users"></i></div>
+      <div class="service-body">
+        <h3>Group Classes</h3>
+        <p>Small group sessions (max 5 students) for collaborative learning at a lower cost. Ideal for students in the same class level.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="alt-bg">
+  <div class="section-title">
+    <h2>Pricing Plans</h2>
+    <p>Affordable options for every family. Pay via M-Pesa, bank transfer, or cash.</p>
+    <div class="underline"></div>
+  </div>
+  <div class="grid-3">
+    <div class="card pricing-card">
+      <h3>Primary Basic</h3>
+      <div class="price">KSh 2,500 <span>/month</span></div>
+      <ul>
+        <li><i class="fas fa-check"></i> 4 classes per month</li>
+        <li><i class="fas fa-check"></i> 1 subject</li>
+        <li><i class="fas fa-check"></i> Group session</li>
+        <li><i class="fas fa-check"></i> Student portal access</li>
+        <li><i class="fas fa-check"></i> WhatsApp support</li>
+      </ul>
+      <a href="contact.html" class="btn btn-outline" style="width:100%;justify-content:center;">Enroll Now</a>
+    </div>
+    <div class="card pricing-card featured">
+      <div class="plan-badge">⭐ Most Popular</div>
+      <h3>High School Standard</h3>
+      <div class="price">KSh 4,500 <span>/month</span></div>
+      <ul>
+        <li><i class="fas fa-check"></i> 8 classes per month</li>
+        <li><i class="fas fa-check"></i> Up to 3 subjects</li>
+        <li><i class="fas fa-check"></i> Small group session</li>
+        <li><i class="fas fa-check"></i> Student portal access</li>
+        <li><i class="fas fa-check"></i> Monthly progress report</li>
+      </ul>
+      <a href="contact.html" class="btn btn-green" style="width:100%;justify-content:center;">Enroll Now</a>
+    </div>
+    <div class="card pricing-card">
+      <h3>Premium 1-on-1</h3>
+      <div class="price">KSh 7,000 <span>/month</span></div>
+      <ul>
+        <li><i class="fas fa-check"></i> 8 classes per month</li>
+        <li><i class="fas fa-check"></i> All subjects</li>
+        <li><i class="fas fa-check"></i> Private 1-on-1 sessions</li>
+        <li><i class="fas fa-check"></i> Priority support</li>
+        <li><i class="fas fa-check"></i> Weekly progress report</li>
+      </ul>
+      <a href="contact.html" class="btn btn-outline" style="width:100%;justify-content:center;">Enroll Now</a>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:24px;color:var(--gray-mid);font-size:.9rem;">* Prices are negotiable. Contact us for custom packages. All plans include access to the student portal.</p>
+</section>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="section-title">
+    <h2>How It Works</h2>
+    <p>Getting started is simple and takes less than 10 minutes</p>
+    <div class="underline"></div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <div class="how-step">
+        <div class="step-num">1</div>
+        <div><h4>Contact Us to Enroll</h4><p>Call, WhatsApp, or fill the contact form. Tell us your child's level and subjects needed.</p></div>
+      </div>
+      <div class="how-step">
+        <div class="step-num">2</div>
+        <div><h4>We Create Your Account</h4><p>Our admin sets up a student account and sends you login credentials via WhatsApp or email.</p></div>
+      </div>
+      <div class="how-step">
+        <div class="step-num">3</div>
+        <div><h4>Make Your First Payment</h4><p>Pay via M-Pesa, bank transfer, or cash. Your balance is updated in the student portal.</p></div>
+      </div>
+      <div class="how-step">
+        <div class="step-num">4</div>
+        <div><h4>Attend Your First Class</h4><p>Log in to your student portal, check your class schedule, and click "Join Class" to connect with your tutor on Google Meet.</p></div>
+      </div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,var(--green),var(--blue));color:#fff;">
+      <div style="font-size:4rem;margin-bottom:20px;">🎓</div>
+      <h3 style="font-family:var(--font-head);font-size:1.5rem;margin-bottom:12px;">Ready to Get Started?</h3>
+      <p style="opacity:.9;margin-bottom:24px;">Join hundreds of students already learning with Dadris Designers Academy.</p>
+      <a href="contact.html" class="btn btn-gold">Enroll Today</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-logo"><img src="logo.jpg" alt="Logo"/><span>Dadris Designers Academy</span></div>
+      <p>Quality online tutoring for Primary and High School students in Kenya.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a><br/><a href="about.html">About Us</a><br/><a href="services.html">Services</a><br/><a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>📞 0745 365 756</p><p>✉️ dadrisdesigners@gmail.com</p><p>📍 Nairobi, Kenya</p>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2025 Dadris Designers Academy. All rights reserved.</div>
+</footer>
+<div class="float-buttons">
+  <a href="https://wa.me/254745365756" class="float-btn float-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  <a href="tel:+254745365756" class="float-btn float-call"><i class="fas fa-phone"></i></a>
+</div>
+<script>function toggleMenu(){document.getElementById('navLinks').classList.toggle('open');}</script>
+</body>
+</html>

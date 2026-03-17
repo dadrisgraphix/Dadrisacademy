@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us — Dadris Designers Academy</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    .page-hero { background:linear-gradient(135deg,var(--green-dark),var(--green)); color:#fff; padding:80px 5% 60px; text-align:center; }
+    .page-hero h1 { font-family:var(--font-head); font-size:clamp(2rem,5vw,3rem); margin-bottom:12px; }
+    .breadcrumb { font-size:.85rem; opacity:.7; margin-bottom:16px; }
+    .breadcrumb a { color:#fff; }
+    .contact-grid { display:grid; grid-template-columns:1fr 1.5fr; gap:40px; }
+    .contact-info-card { display:flex; gap:16px; align-items:flex-start; margin-bottom:20px; }
+    .contact-info-card .icon { width:48px; height:48px; border-radius:12px; background:var(--green-light); color:var(--green); display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+    .contact-info-card h4 { font-family:var(--font-head); margin-bottom:4px; }
+    .contact-info-card p, .contact-info-card a { font-size:.9rem; color:var(--gray-mid); }
+    .contact-form-card { background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); padding:36px; }
+    .contact-form-card h3 { font-family:var(--font-head); margin-bottom:22px; font-size:1.4rem; }
+    @media (max-width:768px) { .contact-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="logo.jpg" alt="Logo"/>
+    <span>Dadris Designers<br/>Academy</span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html" class="active">Contact</a>
+    <a href="login.html" class="btn btn-green">Login Portal</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-hero">
+  <div class="breadcrumb"><a href="index.html">Home</a> › Contact</div>
+  <h1>Contact Us</h1>
+  <p>We'd love to hear from you. Enroll today or ask any questions!</p>
+</div>
+
+<section>
+  <div class="contact-grid">
+    <!-- LEFT: Info -->
+    <div>
+      <h2 style="font-family:var(--font-head);margin-bottom:8px;">Get In Touch</h2>
+      <p style="color:var(--gray-mid);margin-bottom:28px;line-height:1.7;">Have questions about our programs or want to enroll your child? Reach out through any of the channels below and we'll respond promptly.</p>
+
+      <div class="contact-info-card">
+        <div class="icon"><i class="fas fa-phone"></i></div>
+        <div><h4>Call / WhatsApp</h4><p><a href="tel:+254745365756">0745 365 756</a></p></div>
+      </div>
+      <div class="contact-info-card">
+        <div class="icon"><i class="fas fa-envelope"></i></div>
+        <div><h4>Email</h4><p><a href="mailto:dadrisdesigners@gmail.com">dadrisdesigners@gmail.com</a></p></div>
+      </div>
+      <div class="contact-info-card">
+        <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div><h4>Location</h4><p>Nairobi, Kenya<br/>Online classes — available nationwide</p></div>
+      </div>
+      <div class="contact-info-card">
+        <div class="icon"><i class="fas fa-clock"></i></div>
+        <div><h4>Office Hours</h4><p>Monday – Saturday<br/>8:00 AM – 8:00 PM</p></div>
+      </div>
+
+      <div style="margin-top:28px;padding:20px;background:var(--green-light);border-radius:var(--radius);border-left:4px solid var(--green);">
+        <strong style="color:var(--green);">💬 Quick Enroll via WhatsApp</strong>
+        <p style="font-size:.9rem;margin-top:6px;color:#444;">Send us a WhatsApp message with your child's name, class level, and subjects needed. We'll set everything up within 24 hours!</p>
+        <a href="https://wa.me/254745365756?text=Hello%20Dadris%20Academy!%20I%20would%20like%20to%20enroll%20my%20child." class="btn btn-green" style="margin-top:14px;" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+      </div>
+    </div>
+
+    <!-- RIGHT: Form -->
+    <div class="contact-form-card">
+      <h3>Send Us a Message</h3>
+      <div id="formMsg" style="display:none;padding:12px 16px;border-radius:8px;background:var(--green-light);color:var(--green);font-weight:700;margin-bottom:16px;">✅ Thank you! We'll get back to you shortly.</div>
+      <div class="form-row">
+        <div class="form-group"><label>Parent / Guardian Name *</label><input type="text" id="parentName" placeholder="e.g. John Kamau"/></div>
+        <div class="form-group"><label>Phone Number *</label><input type="tel" id="phone" placeholder="e.g. 0712 345 678"/></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input type="email" id="email" placeholder="optional"/></div>
+      <div class="form-row">
+        <div class="form-group"><label>Student Name *</label><input type="text" id="studentName" placeholder="e.g. Mary Kamau"/></div>
+        <div class="form-group"><label>Class / Form Level *</label>
+          <select id="level">
+            <option value="">-- Select Level --</option>
+            <optgroup label="Primary School">
+              <option>Class 1</option><option>Class 2</option><option>Class 3</option>
+              <option>Class 4</option><option>Class 5</option><option>Class 6</option>
+              <option>Class 7</option><option>Class 8</option>
+            </optgroup>
+            <optgroup label="High School">
+              <option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Subjects Needed *</label><input type="text" id="subjects" placeholder="e.g. Mathematics, English, Science"/></div>
+      <div class="form-group"><label>How Did You Hear About Us?</label>
+        <select id="source">
+          <option value="">-- Select --</option>
+          <option>WhatsApp</option><option>Facebook</option><option>Instagram</option>
+          <option>Friend / Family</option><option>Google Search</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Any Additional Message</label><textarea id="message" placeholder="Any questions or special requirements..."></textarea></div>
+      <button class="btn btn-green" style="width:100%;justify-content:center;" onclick="submitForm()"><i class="fas fa-paper-plane"></i> Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="alt-bg">
+  <div class="section-title">
+    <h2>Frequently Asked Questions</h2>
+    <div class="underline"></div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h4 style="font-family:var(--font-head);margin-bottom:8px;color:var(--green);">How do I join a class?</h4>
+      <p style="color:var(--gray-mid);font-size:.92rem;">Log into your student portal, go to "My Classes", and click the "Join Class" button. It will take you directly to the Google Meet session your tutor has set up.</p>
+    </div>
+    <div class="card">
+      <h4 style="font-family:var(--font-head);margin-bottom:8px;color:var(--green);">How do I pay?</h4>
+      <p style="color:var(--gray-mid);font-size:.92rem;">You can pay via M-Pesa, bank transfer, or cash. Once payment is confirmed, your admin will update your balance in the portal.</p>
+    </div>
+    <div class="card">
+      <h4 style="font-family:var(--font-head);margin-bottom:8px;color:var(--green);">What do I need for classes?</h4>
+      <p style="color:var(--gray-mid);font-size:.92rem;">A smartphone, tablet, or computer with internet connection and the Google Meet app (free to download). That's all!</p>
+    </div>
+    <div class="card">
+      <h4 style="font-family:var(--font-head);margin-bottom:8px;color:var(--green);">Can I change my tutor?</h4>
+      <p style="color:var(--gray-mid);font-size:.92rem;">Yes! Contact us via WhatsApp and we'll arrange a different tutor to better match your needs.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-logo"><img src="logo.jpg" alt="Logo"/><span>Dadris Designers Academy</span></div>
+      <p>Quality online tutoring for Primary and High School students in Kenya.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a><br/><a href="about.html">About Us</a><br/><a href="services.html">Services</a><br/><a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>📞 0745 365 756</p><p>✉️ dadrisdesigners@gmail.com</p><p>📍 Nairobi, Kenya</p>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2025 Dadris Designers Academy. All rights reserved.</div>
+</footer>
+<div class="float-buttons">
+  <a href="https://wa.me/254745365756" class="float-btn float-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  <a href="tel:+254745365756" class="float-btn float-call"><i class="fas fa-phone"></i></a>
+</div>
+<script>
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('open');}
+function submitForm(){
+  const p=document.getElementById('parentName').value;
+  const ph=document.getElementById('phone').value;
+  const s=document.getElementById('studentName').value;
+  const l=document.getElementById('level').value;
+  if(!p||!ph||!s||!l){alert('Please fill in all required fields (marked with *)');return;}
+  document.getElementById('formMsg').style.display='block';
+  document.querySelector('.contact-form-card button').disabled=true;
+  document.querySelector('.contact-form-card button').textContent='Sent!';
+}
+</script>
+</body>
+</html>
